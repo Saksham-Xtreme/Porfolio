@@ -244,3 +244,84 @@ html:not(.refraction) .glass--bar { backdrop-filter: blur(24px) saturate(1.8); }
   html .glass--window, html .glass--bar { background: #FEFAE0; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .window-content--terminal { background: #22271e; }
 }
+/* All screens. Paste this whole file at the very end of desktop.css. */
+
+/* Centre the Dock without relying on transform */
+html body main.desktop-stage .dock { left: 0; right: 0; margin-inline: auto; width: max-content; transform: none; }
+/* Space above the GitHub and LinkedIn buttons, and below the globe */
+html body .desktop-stage .profile-links { margin-top: 18px; }
+html body .desktop-stage .globe__hint { bottom: -3%; }
+
+/* Phone layout */
+@media (max-width: 760px), (orientation: landscape) and (max-height: 500px) {
+  html body main.desktop-stage { position: fixed; inset: 0; width: 100%; height: 100dvh; min-height: 0; }
+
+  /* Top bar: name of the app, search, clock */
+  html body main.desktop-stage .menu-bar { top: calc(6px + env(safe-area-inset-top, 0px)); left: 8px; right: 8px; height: 44px; padding: 0 8px; }
+  html body .desktop-stage .menu-wrap,
+  html body .desktop-stage .spotlight-trigger kbd,
+  html body .desktop-stage .desktop-icons,
+  html body .desktop-stage .desktop-hint,
+  html body .desktop-stage .globe__hint { display: none; }
+  html body .desktop-stage .spotlight-trigger { width: 40px; height: 40px; }
+
+  /* Dock: a full-width tab bar */
+  html body main.desktop-stage .dock {
+    left: 8px; right: 8px; bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    width: auto; max-width: none; height: 60px; padding: 0 4px; gap: 0;
+    transform: none; justify-content: space-around; align-items: center;
+  }
+  html body .desktop-stage .dock .dock-item { flex: 1 1 0; min-width: 0; width: auto; height: 52px; transform: none; }
+  html body .desktop-stage .dock .dock-item__tile { width: 40px; height: 40px; }
+
+  /* Windows: fill the space between the top bar and the Dock */
+  html body main.desktop-stage .app-window {
+    position: fixed !important;
+    top: calc(56px + env(safe-area-inset-top, 0px)) !important;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 6px !important; right: 6px !important;
+    width: auto !important; height: auto !important;
+    min-width: 0 !important; min-height: 0 !important; max-width: none !important;
+    border-radius: 18px;
+  }
+  html body .desktop-stage .window-content { padding-bottom: 0; }
+  html body .desktop-stage .window-resize,
+  html body .desktop-stage .traffic--zoom { display: none; }
+  html body .desktop-stage .window-pane { padding: 16px; }
+  html body .desktop-stage .terminal-pane { min-height: 0; padding: 14px; }
+  html body .desktop-stage .skills-pane,
+  html body .desktop-stage .form-row,
+  html body .desktop-stage .skill-project { grid-template-columns: minmax(0, 1fr); }
+
+  /* Projects: list scrolls sideways, details underneath */
+  html body .desktop-stage .finder-layout { display: block; }
+  html body .desktop-stage .finder-list { display: flex; gap: 6px; overflow-x: auto; border-right: 0; }
+  html body .desktop-stage .finder-row { width: auto; flex: 0 0 auto; min-height: 44px; }
+  html body .desktop-stage .finder-detail { padding: 16px; }
+
+  /* Home screen: one scrolling column */
+  html body main.desktop-stage .desktop-profile {
+    display: block; overflow-y: auto; pointer-events: auto;
+    inset: calc(56px + env(safe-area-inset-top, 0px)) 0 calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+  html body .desktop-stage .profile-stack { flex-direction: column; gap: 4px; width: 100%; margin: 0; padding: 0 14px 14px; text-align: center; }
+  /* pan-y: swipe up to scroll, sideways to spin */
+  html body .desktop-stage .globe { width: min(72vw, 270px); touch-action: pan-y !important; }
+  html body .desktop-stage .profile-copy { width: 100%; max-width: 420px; padding: 18px; }
+  html body .desktop-stage .profile-avatar { margin: 0 auto 10px; }
+  html body .desktop-stage .profile-copy h1 { font-size: 30px; }
+  html body .desktop-stage .profile-typewriter { min-height: 150px; font-size: 13px; }
+  html body .desktop-stage .profile-links { justify-content: center; }
+
+  html body .desktop-stage input,
+  html body .desktop-stage textarea { font-size: 16px; }
+}
+
+/* Sideways: globe and profile side by side */
+@media (orientation: landscape) and (max-height: 500px) {
+  html body .desktop-stage .profile-stack { flex-direction: row; align-items: flex-start; justify-content: center; text-align: left; }
+  html body .desktop-stage .globe { width: min(55vh, 220px); }
+  html body .desktop-stage .profile-copy { width: 52vw; }
+  html body .desktop-stage .profile-avatar { display: none; }
+  html body .desktop-stage .profile-typewriter { min-height: 0; }
+}
