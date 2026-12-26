@@ -1,7 +1,2 @@
-import Desktop from "./MacDesktopPortfolio";
-
-function App() {
-  return <Desktop />;
-}
-
-export default App;
+import Desktop from "./components/Desktop.jsx";
+export default Desktop;

@@ -1,10 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import Desktop from "./MacDesktopPortfolio.jsx";
-import "./index.css";
+import Desktop from "./components/Desktop.jsx";
+import "./styles/desktop.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Desktop />
-  </React.StrictMode>
+  </React.StrictMode>,
 );
