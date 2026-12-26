@@ -10,7 +10,8 @@
  * No percentages on skills, no globe, no Finder menu bar, no typewriter effect.
  */
 
-import { useState, useEffect, useRef, useCallback } from "react";
+
+import { useState, useEffect, useCallback } from "react";
 import "./portfolio.css";
 
 // ─── DESIGN SYSTEM ────────────────────────────────────────────────────────────
